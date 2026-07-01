@@ -4,22 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>♻️ Smart Waste – Surakarta</title>
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-  <!-- Bootstrap, Font Awesome, Leaflet, Chart.js -->
+  <!-- Bootstrap 5, Font Awesome, Leaflet, Chart.js -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    /* (style sama seperti sebelumnya, tidak diubah) */
-    body { background: linear-gradient(135deg, #e0f2e9 0%, #f5f9f5 100%); font-family: 'Segoe UI', sans-serif; }
-    .navbar { background: linear-gradient(90deg, #0b5e2e, #1e8e3e, #2eac4e) !important; box-shadow: 0 4px 20px rgba(0,40,0,0.3); }
+    /* ===== STYLE LENGKAP ===== */
+    body { background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f1 100%); font-family: 'Segoe UI', system-ui, sans-serif; }
+    .navbar { background: linear-gradient(90deg, #0b5e2e, #1e8e3e, #2eac4e) !important; box-shadow: 0 4px 20px rgba(0,40,0,0.25); }
     .navbar-brand { font-weight: 700; letter-spacing: 1px; }
     .navbar-brand i { font-size: 1.8rem; margin-right: 10px; }
-    .card { border-radius: 24px; border: none; box-shadow: 0 12px 40px rgba(0,30,0,0.12); transition: 0.3s; background: rgba(255,255,255,0.9); backdrop-filter: blur(2px); }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 18px 50px rgba(0,30,0,0.18); }
+    .card { border-radius: 24px; border: none; box-shadow: 0 8px 30px rgba(0,30,0,0.08); transition: 0.3s; background: rgba(255,255,255,0.92); backdrop-filter: blur(2px); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,30,0,0.12); }
     .card-header { border-radius: 24px 24px 0 0 !important; font-weight: 600; padding: 14px 20px; border: none; }
     .card-header-success { background: linear-gradient(135deg, #1e7e34, #2eac4e); color: #fff; }
     .card-header-info { background: linear-gradient(135deg, #0dcaf0, #0d6efd); color: #fff; }
@@ -27,29 +24,29 @@
     .card-header-danger { background: linear-gradient(135deg, #dc3545, #e74c3c); color: #fff; }
     .card-header-primary { background: linear-gradient(135deg, #0d6efd, #6f42c1); color: #fff; }
     .btn-success { background: linear-gradient(135deg, #1e7e34, #2eac4e); border: none; font-weight: 600; padding: 10px 24px; border-radius: 50px; transition: 0.3s; }
-    .btn-success:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(30,126,52,0.4); }
+    .btn-success:hover { transform: scale(1.03); box-shadow: 0 6px 24px rgba(30,126,52,0.35); }
     .btn-danger { border-radius: 50px; background: linear-gradient(135deg, #dc3545, #e74c3c); border: none; }
     .section { display: none; }
-    .section.active { display: block; animation: fadeUp 0.6s; }
+    .section.active { display: block; animation: fadeUp 0.5s; }
     @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
     .nav-tabs .nav-link { border: none; font-weight: 600; color: #2d5a3b; border-radius: 30px; padding: 10px 22px; margin-right: 8px; transition: 0.3s; background: rgba(255,255,255,0.5); }
-    .nav-tabs .nav-link.active { background: linear-gradient(135deg, #1e7e34, #2eac4e); color: #fff; box-shadow: 0 4px 15px rgba(30,126,52,0.3); }
+    .nav-tabs .nav-link.active { background: linear-gradient(135deg, #1e7e34, #2eac4e); color: #fff; box-shadow: 0 4px 16px rgba(30,126,52,0.25); }
     .nav-tabs .nav-link:hover { background: #d4edda; }
     .badge-status { font-size: 0.8rem; padding: 6px 14px; border-radius: 30px; }
-    #mapPelapor, #mapPenerima, #mapPilihLokasi { height: 350px; border-radius: 24px; border: 3px solid #fff; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
-    .fleet-marker { background: #dc3545; border-radius: 50%; width: 24px; height: 24px; border: 3px solid #fff; box-shadow: 0 0 20px rgba(220,53,69,0.8); animation: pulse-red 1.5s infinite; }
-    .fleet-marker-arrived { background: #28a745; border-radius: 50%; width: 24px; height: 24px; border: 3px solid #fff; box-shadow: 0 0 20px rgba(40,167,69,0.8); animation: pulse-green 1.5s infinite; }
+    #mapPelapor, #mapPenerima, #mapPilihLokasi { height: 350px; border-radius: 20px; border: 3px solid #fff; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+    .fleet-marker { background: #dc3545; border-radius: 50%; width: 24px; height: 24px; border: 3px solid #fff; box-shadow: 0 0 20px rgba(220,53,69,0.7); animation: pulse-red 1.5s infinite; }
+    .fleet-marker-arrived { background: #28a745; border-radius: 50%; width: 24px; height: 24px; border: 3px solid #fff; box-shadow: 0 0 20px rgba(40,167,69,0.7); animation: pulse-green 1.5s infinite; }
     @keyframes pulse-red { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
     @keyframes pulse-green { 0% { transform: scale(1); background: #28a745; } 50% { transform: scale(1.3); background: #34ce57; } 100% { transform: scale(1); background: #28a745; } }
-    .marker-letter { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; border-radius: 50%; width: 34px; height: 34px; border: 3px solid #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.35); text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
-    .edukasi-card { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-left: 6px solid #1e7e34; border-radius: 20px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(0,30,0,0.06); }
+    .marker-letter { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; border-radius: 50%; width: 34px; height: 34px; border: 3px solid #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.3); text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+    .edukasi-card { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-left: 6px solid #1e7e34; border-radius: 20px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(0,30,0,0.05); }
     .edukasi-card h5 { color: #0b5e2e; font-weight: 700; }
     .photo-preview { max-width: 120px; max-height: 120px; border-radius: 16px; object-fit: cover; border: 3px solid #1e7e34; margin: 5px; }
     .flash { border-radius: 50px; padding: 12px 24px; font-weight: 600; }
     .footer-print { display: none; }
     @media print { .no-print { display: none !important; } .footer-print { display: block; } }
     .list-group-item { background: transparent; border-color: #d4edda; display: flex; justify-content: space-between; align-items: center; }
-    .btn-hapus { background: none; border: none; color: #dc3545; cursor: pointer; }
+    .btn-hapus { background: none; border: none; color: #dc3545; cursor: pointer; padding: 4px 8px; }
     .btn-hapus:hover { color: #a71d2a; }
     .stat-card { border-radius: 16px; padding: 16px; text-align: center; color: #fff; }
     .stat-total { background: linear-gradient(135deg, #1e7e34, #2eac4e); }
@@ -57,11 +54,15 @@
     .stat-diproses { background: linear-gradient(135deg, #0d6efd, #6f42c1); }
     .stat-selesai { background: linear-gradient(135deg, #28a745, #20c997); }
     .rekap-item { background: #f8fcf8; border-radius: 12px; padding: 12px; margin-bottom: 8px; border-left: 4px solid #1e7e34; }
-    .duration-badge { background: #e8f5e9; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; color: #0b5e2e; }
+    .duration-badge { background: #e8f5e9; padding: 2px 12px; border-radius: 20px; font-size: 0.8rem; color: #0b5e2e; }
     .map-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 0; }
     .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
-    .legend-color { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.2); }
-    .connection-badge { position: fixed; bottom: 10px; right: 10px; z-index: 9999; }
+    .legend-color { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.15); }
+    .connection-badge { position: fixed; bottom: 14px; right: 14px; z-index: 9999; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .modal-header { border-radius: 24px 24px 0 0 !important; }
+    /* Ikon pengganti ilustrasi */
+    .hero-icon { background: linear-gradient(135deg, #1e7e34, #2eac4e); border-radius: 24px; display: flex; align-items: center; justify-content: center; height: 400px; width: 100%; }
+    .hero-icon i { font-size: 10rem; color: #fff; opacity: 0.9; text-shadow: 0 4px 20px rgba(0,0,0,0.1); }
   </style>
 </head>
 <body>
@@ -87,7 +88,7 @@
     <div class="row align-items-center" style="min-height:70vh;">
       <div class="col-lg-6">
         <h1 class="display-3 fw-bold text-success text-shadow">Kelola Sampah <br>Kota Surakarta</h1>
-        <p class="lead">Laporkan, pantau, dan kelola sampah secara cerdas. <br><span class="badge bg-success" id="syncStatus">⏳ Memuat...</span></p>
+        <p class="lead">Laporkan, pantau, dan kelola sampah secara cerdas.<br><span class="badge bg-info text-dark">💾 Data tersimpan di perangkat Anda (localStorage)</span></p>
         <div class="d-grid gap-3 d-sm-flex">
           <button class="btn btn-success btn-lg" onclick="showRegister()"><i class="fas fa-user-plus"></i> Daftar</button>
           <button class="btn btn-outline-success btn-lg" onclick="showLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
@@ -97,9 +98,15 @@
           <i class="fas fa-map-marked-alt fa-3x text-success me-4"></i>
           <i class="fas fa-chart-pie fa-3x text-success"></i>
         </div>
+        <div class="mt-3 text-muted small">
+          <i class="fas fa-info-circle"></i> Untuk sinkronisasi multi‑perangkat, ganti localStorage dengan Firebase (lihat komentar di kode).
+        </div>
       </div>
       <div class="col-lg-6">
-        <img src="https://via.placeholder.com/600x400/28a745/fff?text=♻️+Smart+Waste" class="img-fluid rounded shadow-lg" alt="Ilustrasi">
+        <!-- Ilustrasi diganti dengan ikon daur ulang besar -->
+        <div class="hero-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
       </div>
     </div>
   </div>
@@ -153,7 +160,7 @@
     <ul class="nav nav-tabs mb-4" id="pelaporTabs">
       <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabLapor">📝 Lapor & Riwayat</a></li>
       <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabLacak">🚚 Lacak Armada</a></li>
-      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabAnalisisPelapor">📊 Analisis Sampah</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabAnalisisPelapor">📊 Analisis</a></li>
       <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabEdukasiPelapor">📖 Edukasi</a></li>
     </ul>
     <div class="tab-content">
@@ -190,7 +197,7 @@
           </div>
           <div class="col-lg-7">
             <div class="card">
-              <div class="card-header card-header-info"><i class="fas fa-history"></i> Riwayat Saya <span class="badge bg-danger ms-2" id="syncBadgePelapor"><i class="fas fa-sync-alt fa-spin"></i> Sync</span></div>
+              <div class="card-header card-header-info"><i class="fas fa-history"></i> Riwayat Saya <span class="badge bg-secondary ms-2">local</span></div>
               <div class="card-body"><div class="table-responsive" id="riwayatPelapor"></div></div>
             </div>
           </div>
@@ -252,7 +259,7 @@
             <div class="card">
               <div class="card-header card-header-success d-flex justify-content-between">
                 <span><i class="fas fa-list"></i> Semua Laporan <span class="badge bg-light text-dark ms-2" id="totalLaporan">0</span></span>
-                <span class="badge bg-danger" id="syncBadgePenerima"><i class="fas fa-sync-alt fa-spin"></i> Sync</span>
+                <span class="badge bg-secondary">local</span>
               </div>
               <div class="card-body"><div class="table-responsive" id="daftarLaporan"></div></div>
             </div>
@@ -278,7 +285,7 @@
         </div>
       </div>
       <div class="tab-pane fade" id="tabPetaPenerima">
-        <div class="card"><div class="card-header card-header-danger d-flex justify-content-between"><span><i class="fas fa-map"></i> Peta Real-time</span><span class="badge bg-light text-dark"><i class="fas fa-sync-alt fa-spin"></i> Live</span></div>
+        <div class="card"><div class="card-header card-header-danger d-flex justify-content-between"><span><i class="fas fa-map"></i> Peta Real-time</span><span class="badge bg-secondary">local</span></div>
           <div class="card-body">
             <div id="mapPenerima"></div>
             <div class="map-legend mt-3">
@@ -318,7 +325,7 @@
 
 <!-- Connection status badge -->
 <div class="connection-badge">
-  <span id="connectionStatus" class="badge bg-warning text-dark">⏳ Menghubungkan...</span>
+  <span class="badge bg-success">💾 LocalStorage</span>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -326,137 +333,50 @@
 
 <script>
 // ============================================================
-//  🔥 FIREBASE KONFIGURASI (GANTI DENGAN MILIK ANDA)
+//  📦 DATA STORE (localStorage) - TANPA FIREBASE
 // ============================================================
-const firebaseConfig = {
-  apiKey: "AIzaSyB_w4R7S0crZb7hZi3wLg-5JgD9rPqKvU0", // ❗ GANTI DENGAN MILIK ANDA
-  authDomain: "smartwaste-xxxxx.firebaseapp.com",
-  databaseURL: "https://smartwaste-xxxxx-default-rtdb.firebaseio.com",
-  projectId: "smartwaste-xxxxx",
-  storageBucket: "smartwaste-xxxxx.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef123456"
+const STORE = {
+  users: 'sw_users',
+  reports: 'sw_reports',
+  fleet: 'sw_fleet',
+  armada: 'sw_armada',
+  petugas: 'sw_petugas'
 };
 
-// Variabel untuk mengetahui apakah Firebase berhasil
-let firebaseReady = false;
-let useLocalStorage = false;
-
-try {
-  firebase.initializeApp(firebaseConfig);
-  // Uji koneksi dengan membaca referensi (hanya untuk tes)
-  firebase.database().ref('.info/connected').on('value', (snap) => {
-    if (snap.val() === true) {
-      firebaseReady = true;
-      useLocalStorage = false;
-      document.getElementById('connectionStatus').className = 'badge bg-success';
-      document.getElementById('connectionStatus').textContent = '✅ Firebase Online';
-      document.getElementById('syncStatus').textContent = '🌐 Real-time Sync Aktif';
-    } else {
-      // Jika offline, fallback ke localStorage
-      fallbackToLocalStorage();
-    }
-  });
-} catch (e) {
-  console.warn('Firebase gagal diinisialisasi:', e);
-  fallbackToLocalStorage();
+function getData(key) {
+  return JSON.parse(localStorage.getItem(key)) || null;
+}
+function setData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
 }
 
-function fallbackToLocalStorage() {
-  firebaseReady = false;
-  useLocalStorage = true;
-  document.getElementById('connectionStatus').className = 'badge bg-warning text-dark';
-  document.getElementById('connectionStatus').textContent = '⚠️ Offline (LocalStorage)';
-  document.getElementById('syncStatus').textContent = '💾 Mode Local (tanpa sync)';
-  console.warn('Menggunakan localStorage sebagai fallback.');
-}
-
-// ============================================================
-//  DATA STORE (menggunakan Firebase atau localStorage)
-// ============================================================
-function getUsers(callback) {
-  if (useLocalStorage) {
-    callback(JSON.parse(localStorage.getItem('sw_users')) || []);
-  } else {
-    firebase.database().ref('users').once('value').then(snap => callback(snap.val() || [])).catch(() => callback([]));
-  }
-}
-function setUsers(users) {
-  if (useLocalStorage) {
-    localStorage.setItem('sw_users', JSON.stringify(users));
-  } else {
-    firebase.database().ref('users').set(users).catch(e => console.error(e));
-  }
-}
-function getReports(callback) {
-  if (useLocalStorage) {
-    callback(JSON.parse(localStorage.getItem('sw_reports')) || []);
-  } else {
-    firebase.database().ref('reports').once('value').then(snap => callback(snap.val() || [])).catch(() => callback([]));
-  }
-}
-function setReports(reports) {
-  if (useLocalStorage) {
-    localStorage.setItem('sw_reports', JSON.stringify(reports));
-  } else {
-    firebase.database().ref('reports').set(reports).catch(e => console.error(e));
-  }
-}
-function getFleet(callback) {
-  if (useLocalStorage) {
-    callback(JSON.parse(localStorage.getItem('sw_fleet')) || {});
-  } else {
-    firebase.database().ref('fleet').once('value').then(snap => callback(snap.val() || {})).catch(() => callback({}));
-  }
-}
-function setFleet(fleet) {
-  if (useLocalStorage) {
-    localStorage.setItem('sw_fleet', JSON.stringify(fleet));
-  } else {
-    firebase.database().ref('fleet').set(fleet).catch(e => console.error(e));
-  }
-}
-function getArmada(callback) {
-  if (useLocalStorage) {
-    callback(JSON.parse(localStorage.getItem('sw_armada')) || []);
-  } else {
-    firebase.database().ref('armada').once('value').then(snap => callback(snap.val() || [])).catch(() => callback([]));
-  }
-}
-function setArmada(armada) {
-  if (useLocalStorage) {
-    localStorage.setItem('sw_armada', JSON.stringify(armada));
-  } else {
-    firebase.database().ref('armada').set(armada).catch(e => console.error(e));
-  }
-}
-function getPetugas(callback) {
-  if (useLocalStorage) {
-    callback(JSON.parse(localStorage.getItem('sw_petugas')) || []);
-  } else {
-    firebase.database().ref('petugas').once('value').then(snap => callback(snap.val() || [])).catch(() => callback([]));
-  }
-}
-function setPetugas(petugas) {
-  if (useLocalStorage) {
-    localStorage.setItem('sw_petugas', JSON.stringify(petugas));
-  } else {
-    firebase.database().ref('petugas').set(petugas).catch(e => console.error(e));
-  }
-}
+function getUsers() { return getData(STORE.users) || []; }
+function setUsers(u) { setData(STORE.users, u); }
+function getReports() { return getData(STORE.reports) || []; }
+function setReports(r) { setData(STORE.reports, r); }
+function getFleet() { return getData(STORE.fleet) || {}; }
+function setFleet(f) { setData(STORE.fleet, f); }
+function getArmada() { return getData(STORE.armada) || []; }
+function setArmada(a) { setData(STORE.armada, a); }
+function getPetugas() { return getData(STORE.petugas) || []; }
+function setPetugas(p) { setData(STORE.petugas, p); }
 
 // Inisialisasi data default
 function initMasterData() {
-  getArmada((armada) => {
-    if (!armada || armada.length === 0) {
-      setArmada([{id:1,nama:'Truk A',status:'kosong'},{id:2,nama:'Truk B',status:'kosong'},{id:3,nama:'Truk C',status:'kosong'}]);
-    }
-  });
-  getPetugas((petugas) => {
-    if (!petugas || petugas.length === 0) {
-      setPetugas([{id:1,nama:'Budi',status:'kosong'},{id:2,nama:'Ani',status:'kosong'},{id:3,nama:'Joko',status:'kosong'}]);
-    }
-  });
+  if (getArmada().length === 0) {
+    setArmada([
+      { id: 1, nama: 'Truk A', status: 'kosong' },
+      { id: 2, nama: 'Truk B', status: 'kosong' },
+      { id: 3, nama: 'Truk C', status: 'kosong' }
+    ]);
+  }
+  if (getPetugas().length === 0) {
+    setPetugas([
+      { id: 1, nama: 'Budi', status: 'kosong' },
+      { id: 2, nama: 'Ani', status: 'kosong' },
+      { id: 3, nama: 'Joko', status: 'kosong' }
+    ]);
+  }
 }
 initMasterData();
 
@@ -464,11 +384,11 @@ initMasterData();
 //  STATE GLOBAL
 // ============================================================
 let currentUser = null;
-let mapPelapor=null, mapPenerima=null, mapPilihLokasi=null;
-let markerPilihLokasi=null;
-let pilihLokasiLat=null, pilihLokasiLng=null;
-let fleetMarkerPelapor=null, fleetPolyline=null;
-let animInterval=null, realtimeInterval=null, pelaporRefreshInterval=null;
+let mapPelapor = null, mapPenerima = null, mapPilihLokasi = null;
+let markerPilihLokasi = null;
+let pilihLokasiLat = null, pilihLokasiLng = null;
+let fleetMarkerPelapor = null, fleetPolyline = null;
+let animInterval = null;
 
 // ============================================================
 //  NAVIGASI
@@ -489,185 +409,119 @@ function updateNav() {
       <li class="nav-item"><a class="nav-link" href="#" onclick="showRegister()">Daftar</a></li>`;
   }
 }
-function flash(msg,type='success') {
+function flash(msg, type = 'success') {
   const el = document.getElementById('flashMessage');
-  el.textContent = msg; el.className = `alert alert-${type} flash d-block`;
-  setTimeout(() => el.className='alert d-none', 5000);
+  el.textContent = msg;
+  el.className = `alert alert-${type} flash d-block`;
+  setTimeout(() => el.className = 'alert d-none', 5000);
 }
 
 // ============================================================
-//  REGISTER & LOGIN (dengan error handling)
+//  REGISTER & LOGIN
 // ============================================================
 document.getElementById('registerForm').addEventListener('submit', function(e) {
   e.preventDefault();
   const username = document.getElementById('regUsername').value.trim();
   const password = document.getElementById('regPassword').value.trim();
   const role = document.getElementById('regRole').value;
-  if (!username || !password) return flash('Isi semua field!','danger');
-  
-  getUsers((users) => {
-    if (!users) users = [];
-    if (users.find(u=>u.username===username)) {
-      return flash('Username sudah terdaftar!','danger');
-    }
-    users.push({username, password, role});
-    setUsers(users);
-    flash('Registrasi berhasil! Silakan login.','success');
-    showLogin();
-  });
+  if (!username || !password) return flash('Isi semua field!', 'danger');
+  let users = getUsers();
+  if (users.find(u => u.username === username)) return flash('Username sudah terdaftar!', 'danger');
+  users.push({ username, password, role });
+  setUsers(users);
+  flash('Registrasi berhasil! Silakan login.', 'success');
+  showLogin();
 });
 
 document.getElementById('loginForm').addEventListener('submit', function(e) {
   e.preventDefault();
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value.trim();
-  
-  getUsers((users) => {
-    if (!users) users = [];
-    const user = users.find(u=>u.username===username && u.password===password);
-    if (!user) {
-      return flash('Username atau password salah!','danger');
-    }
-    currentUser = user;
-    updateNav();
-    if (user.role === 'pelapor') {
-      showSection('sectionPelapor');
-      initMapPelapor();
-      initMapPilihLokasi();
-      // Subscribe real-time jika Firebase aktif
-      if (!useLocalStorage) {
-        firebase.database().ref('reports').on('value', snap => {
-          const reports = snap.val() || [];
-          renderRiwayatPelapor(reports);
-          renderAnalisisPelapor(reports);
-          updateFleetPelapor(reports);
-          // Notifikasi selesai
-          const myReports = reports.filter(r => r.user === currentUser.username);
-          const selesaiBaru = myReports.filter(r => r.status === 'selesai' && !r._notified);
-          selesaiBaru.forEach(r => {
-            r._notified = true;
-            // update notifikasi
-            firebase.database().ref('reports').once('value').then(snap2 => {
-              const all = snap2.val() || [];
-              const idx = all.findIndex(item => item.id === r.id);
-              if (idx !== -1) { all[idx]._notified = true; firebase.database().ref('reports').set(all); }
-            });
-            flash(`✅ Laporan "${r.jenis}" selesai!`,'success');
-          });
-        });
-        firebase.database().ref('fleet').on('value', snap => {
-          updateFleetPelapor(getReportsSync());
-        });
-      } else {
-        // Fallback: polling setiap 5 detik
-        pelaporRefreshInterval = setInterval(() => {
-          getReports((reports) => {
-            renderRiwayatPelapor(reports);
-            renderAnalisisPelapor(reports);
-            updateFleetPelapor(reports);
-          });
-          getFleet(() => { updateFleetPelapor(getReportsSync()); });
-        }, 5000);
-      }
-    } else {
-      showSection('sectionPenerima');
-      initMapPenerima();
-      if (!useLocalStorage) {
-        firebase.database().ref('reports').on('value', snap => {
-          const reports = snap.val() || [];
-          renderSemuaLaporan(reports);
-          renderCharts(reports);
-          renderLaporanBulanan(reports);
-          renderArmadaPetugas();
-          updateMapPenerima(reports);
-        });
-        firebase.database().ref('fleet').on('value', snap => {
-          updateMapPenerima(getReportsSync());
-        });
-        firebase.database().ref('armada').on('value', snap => renderArmadaPetugas());
-        firebase.database().ref('petugas').on('value', snap => renderArmadaPetugas());
-      } else {
-        realtimeInterval = setInterval(() => {
-          getReports((reports) => {
-            renderSemuaLaporan(reports);
-            renderCharts(reports);
-            renderLaporanBulanan(reports);
-            renderArmadaPetugas();
-            updateMapPenerima(reports);
-          });
-        }, 3000);
-      }
-    }
-    flash(`Selamat datang, ${username}!`,'success');
-  });
+  const users = getUsers();
+  const user = users.find(u => u.username === username && u.password === password);
+  if (!user) return flash('Username atau password salah!', 'danger');
+  currentUser = user;
+  updateNav();
+  if (user.role === 'pelapor') {
+    showSection('sectionPelapor');
+    initMapPelapor();
+    initMapPilihLokasi();
+    renderRiwayatPelapor();
+    renderAnalisisPelapor();
+    updateFleetPelapor();
+    if (animInterval) clearInterval(animInterval);
+    animInterval = setInterval(() => {
+      updateFleetPelapor();
+    }, 3000);
+  } else {
+    showSection('sectionPenerima');
+    initMapPenerima();
+    renderSemuaLaporan();
+    renderCharts();
+    renderLaporanBulanan();
+    renderArmadaPetugas();
+    if (animInterval) clearInterval(animInterval);
+    animInterval = setInterval(() => {
+      renderSemuaLaporan();
+      renderCharts();
+      renderLaporanBulanan();
+      renderArmadaPetugas();
+      updateMapPenerima();
+    }, 5000);
+  }
+  flash(`Selamat datang, ${username}!`, 'success');
 });
 
 function logout() {
   if (animInterval) clearInterval(animInterval);
-  if (realtimeInterval) clearInterval(realtimeInterval);
-  if (pelaporRefreshInterval) clearInterval(pelaporRefreshInterval);
-  if (!useLocalStorage) {
-    firebase.database().ref('reports').off();
-    firebase.database().ref('fleet').off();
-    firebase.database().ref('armada').off();
-    firebase.database().ref('petugas').off();
-  }
   currentUser = null;
   updateNav();
   showSection('sectionIndex');
-  flash('Anda logout.','info');
-}
-
-// Helper getReportsSync (untuk callback)
-function getReportsSync() {
-  let result = [];
-  if (useLocalStorage) {
-    result = JSON.parse(localStorage.getItem('sw_reports')) || [];
-  } else {
-    firebase.database().ref('reports').once('value').then(snap => { result = snap.val() || []; });
-  }
-  return result;
+  flash('Anda logout.', 'info');
 }
 
 // ============================================================
-//  PETA PILIH LOKASI
+//  PETA PILIH LOKASI (Pelapor)
 // ============================================================
 function initMapPilihLokasi() {
   if (mapPilihLokasi) mapPilihLokasi.remove();
-  mapPilihLokasi = L.map('mapPilihLokasi').setView([-7.5755,110.8243],14);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapPilihLokasi);
-  markerPilihLokasi = L.marker([-7.5755,110.8243],{draggable:true}).addTo(mapPilihLokasi);
+  mapPilihLokasi = L.map('mapPilihLokasi').setView([-7.5755, 110.8243], 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapPilihLokasi);
+  markerPilihLokasi = L.marker([-7.5755, 110.8243], { draggable: true }).addTo(mapPilihLokasi);
   markerPilihLokasi.on('dragend', function() {
     const pos = markerPilihLokasi.getLatLng();
-    pilihLokasiLat = pos.lat; pilihLokasiLng = pos.lng;
+    pilihLokasiLat = pos.lat;
+    pilihLokasiLng = pos.lng;
     document.getElementById('koordinatDisplay').textContent = `Koordinat: ${pos.lat.toFixed(6)}, ${pos.lng.toFixed(6)}`;
     document.getElementById('reportAlamat').value = `Lokasi: ${pos.lat.toFixed(6)}, ${pos.lng.toFixed(6)}`;
   });
   mapPilihLokasi.on('click', function(e) {
     markerPilihLokasi.setLatLng(e.latlng);
-    pilihLokasiLat = e.latlng.lat; pilihLokasiLng = e.latlng.lng;
+    pilihLokasiLat = e.latlng.lat;
+    pilihLokasiLng = e.latlng.lng;
     document.getElementById('koordinatDisplay').textContent = `Koordinat: ${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
     document.getElementById('reportAlamat').value = `Lokasi: ${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
   });
 }
 function resetPilihLokasi() {
   if (markerPilihLokasi) {
-    markerPilihLokasi.setLatLng([-7.5755,110.8243]);
-    pilihLokasiLat = null; pilihLokasiLng = null;
+    markerPilihLokasi.setLatLng([-7.5755, 110.8243]);
+    pilihLokasiLat = null;
+    pilihLokasiLng = null;
     document.getElementById('koordinatDisplay').textContent = 'Koordinat: -';
     document.getElementById('reportAlamat').value = '';
   }
 }
 
 // ============================================================
-//  FUNGSI MARKER HURUF + WARNA STATUS
+//  FUNGSI MARKER, DURASI
 // ============================================================
 function getJenisLetter(jenis) {
-  const map = { 'Organik':'O', 'Anorganik':'A', 'B3':'B', 'Kertas':'K', 'Plastik':'P', 'Logam':'L', 'Lainnya':'X' };
+  const map = { 'Organik': 'O', 'Anorganik': 'A', 'B3': 'B', 'Kertas': 'K', 'Plastik': 'P', 'Logam': 'L', 'Lainnya': 'X' };
   return map[jenis] || '?';
 }
 function getStatusColor(status) {
-  const map = { 'menunggu':'#ff9800', 'diterima':'#00bcd4', 'dalam_perjalanan':'#2196f3', 'selesai':'#4caf50' };
+  const map = { 'menunggu': '#ff9800', 'diterima': '#00bcd4', 'dalam_perjalanan': '#2196f3', 'selesai': '#4caf50' };
   return map[status] || '#6c757d';
 }
 function createLetterMarker(lat, lng, jenis, status, popupText) {
@@ -681,10 +535,6 @@ function createLetterMarker(lat, lng, jenis, status, popupText) {
   });
   return L.marker([lat, lng], { icon }).bindPopup(popupText || `${jenis} - ${status}`);
 }
-
-// ============================================================
-//  DURASI
-// ============================================================
 function getDuration(report) {
   if (!report || !report.createdAt || !report.updatedAt) return '-';
   const start = new Date(report.createdAt);
@@ -700,43 +550,61 @@ function getDuration(report) {
 // ============================================================
 //  FUNGSI PELAPOR
 // ============================================================
-function geocodeAlamat(alamat,callback) {
-  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(alamat+', Surakarta, Indonesia')}&format=json&limit=1`;
-  fetch(url,{headers:{'User-Agent':'SmartWasteApp'}}).then(res=>res.json()).then(data=>{
-    if (data && data.length>0) callback(parseFloat(data[0].lat), parseFloat(data[0].lon));
-    else callback(null,null);
-  }).catch(()=>callback(null,null));
+function geocodeAlamat(alamat, callback) {
+  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(alamat + ', Surakarta, Indonesia')}&format=json&limit=1`;
+  fetch(url, { headers: { 'User-Agent': 'SmartWasteApp' } })
+    .then(res => res.json())
+    .then(data => {
+      if (data && data.length > 0) callback(parseFloat(data[0].lat), parseFloat(data[0].lon));
+      else callback(null, null);
+    })
+    .catch(() => callback(null, null));
 }
 
 document.getElementById('reportForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  if (!currentUser) return flash('Silakan login!','danger');
+  if (!currentUser) return flash('Silakan login!', 'danger');
   const jenis = document.getElementById('reportJenis').value;
   const deskripsi = document.getElementById('reportDeskripsi').value;
   const alamat = document.getElementById('reportAlamat').value.trim();
   const fotoFile = document.getElementById('reportFoto').files[0];
-  if (!alamat && !pilihLokasiLat) return flash('Masukkan alamat atau pilih lokasi di peta!','danger');
+  if (!alamat && !pilihLokasiLat) return flash('Masukkan alamat atau pilih lokasi di peta!', 'danger');
   let fotoBase64 = null;
-  const processReport = (lat,lng) => {
-    const report = { id: Date.now(), user: currentUser.username, jenis, deskripsi, alamat, lat, lng, foto: fotoBase64,
-      status: 'menunggu', armadaId: null, petugasId: null, checked: false,
-      createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), _notified: false };
-    getReports((reports) => {
-      reports.push(report);
-      setReports(reports);
-      flash('Laporan terkirim!','success');
-      document.getElementById('reportForm').reset();
-      document.getElementById('fotoPreview').innerHTML = '';
-      resetPilihLokasi();
-    });
+  const processReport = (lat, lng) => {
+    const report = {
+      id: Date.now(),
+      user: currentUser.username,
+      jenis,
+      deskripsi,
+      alamat,
+      lat,
+      lng,
+      foto: fotoBase64,
+      status: 'menunggu',
+      armadaId: null,
+      petugasId: null,
+      checked: false,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      _notified: false
+    };
+    let reports = getReports();
+    reports.push(report);
+    setReports(reports);
+    flash('Laporan terkirim!', 'success');
+    document.getElementById('reportForm').reset();
+    document.getElementById('fotoPreview').innerHTML = '';
+    resetPilihLokasi();
+    renderRiwayatPelapor();
+    renderAnalisisPelapor();
   };
   if (pilihLokasiLat && pilihLokasiLng) processReport(pilihLokasiLat, pilihLokasiLng);
   else if (alamat) {
-    geocodeAlamat(alamat, (lat,lng) => {
-      if (lat && lng) processReport(lat,lng);
-      else flash('Alamat tidak ditemukan. Silakan pilih lokasi di peta.','danger');
+    geocodeAlamat(alamat, (lat, lng) => {
+      if (lat && lng) processReport(lat, lng);
+      else flash('Alamat tidak ditemukan. Silakan pilih lokasi di peta.', 'danger');
     });
-  } else flash('Masukkan alamat atau pilih lokasi di peta!','danger');
+  } else flash('Masukkan alamat atau pilih lokasi di peta!', 'danger');
 });
 
 document.getElementById('reportFoto').addEventListener('change', function(e) {
@@ -754,22 +622,19 @@ document.getElementById('reportFoto').addEventListener('change', function(e) {
   }
 });
 
-// --- RENDER RIWAYAT PELAPOR ---
-function renderRiwayatPelapor(reports) {
+function renderRiwayatPelapor() {
   const container = document.getElementById('riwayatPelapor');
   if (!currentUser) return;
-  const myReports = reports.filter(r => r.user === currentUser.username);
-  if (!myReports.length) { container.innerHTML = '<p class="text-muted">Belum ada laporan.</p>'; return; }
+  const reports = getReports().filter(r => r.user === currentUser.username);
+  if (!reports.length) { container.innerHTML = '<p class="text-muted">Belum ada laporan.</p>'; return; }
   let html = `<table class="table table-hover"><thead><tr><th>Centang</th><th>Jenis</th><th>Alamat</th><th>Status</th><th>Armada</th><th>Durasi</th><th>Waktu</th></tr></thead><tbody>`;
-  myReports.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-  myReports.forEach(r => {
+  reports.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  reports.forEach(r => {
     const cls = r.status === 'menunggu' ? 'warning' : r.status === 'diterima' ? 'info' : r.status === 'dalam_perjalanan' ? 'primary' : 'success';
     let armadaNama = '-';
     if (r.armadaId) {
-      getArmada((armadaList) => {
-        const a = armadaList.find(ar=>ar.id===r.armadaId);
-        if (a) armadaNama = a.nama;
-      });
+      const a = getArmada().find(ar => ar.id === r.armadaId);
+      if (a) armadaNama = a.nama;
     }
     const checked = r.checked ? 'checked' : '';
     const checkbox = r.status === 'selesai' ? `<input type="checkbox" class="check-laporan" data-id="${r.id}" ${checked}>` : '-';
@@ -781,129 +646,165 @@ function renderRiwayatPelapor(reports) {
   container.querySelectorAll('.check-laporan').forEach(cb => {
     cb.addEventListener('change', function() {
       const id = parseInt(this.dataset.id);
-      getReports((all) => {
-        const idx = all.findIndex(item => item.id === id);
-        if (idx !== -1) {
-          all[idx].checked = this.checked;
-          setReports(all);
-          flash(`Laporan ${this.checked ? 'dicentang' : 'dicentang ulang'}.`,'info');
-        }
-      });
+      let reports = getReports();
+      const idx = reports.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        reports[idx].checked = this.checked;
+        setReports(reports);
+        flash(`Laporan ${this.checked ? 'dicentang' : 'dicentang ulang'}.`, 'info');
+      }
     });
   });
 }
 
-// --- ANALISIS PELAPOR ---
-let chartPelaporJenis=null, chartPelaporTren=null;
-function renderAnalisisPelapor(reports) {
+// Analisis Pelapor
+let chartPelaporJenis = null,
+  chartPelaporTren = null;
+
+function renderAnalisisPelapor() {
   if (!currentUser) return;
-  const myReports = reports.filter(r => r.user === currentUser.username);
-  const jm={}; myReports.forEach(r=>{jm[r.jenis]=(jm[r.jenis]||0)+1;});
-  const ctx1=document.getElementById('chartPelaporJenis').getContext('2d');
+  const reports = getReports().filter(r => r.user === currentUser.username);
+  const jm = {};
+  reports.forEach(r => { jm[r.jenis] = (jm[r.jenis] || 0) + 1; });
+  const ctx1 = document.getElementById('chartPelaporJenis').getContext('2d');
   if (chartPelaporJenis) chartPelaporJenis.destroy();
-  chartPelaporJenis = new Chart(ctx1,{type:'doughnut',data:{labels:Object.keys(jm),datasets:[{data:Object.values(jm),backgroundColor:['#28a745','#0dcaf0','#dc3545','#ffc107','#6f42c1','#6c757d','#fd7e14']}]},options:{responsive:true}});
-  const daily={}; myReports.forEach(r=>{const day=new Date(r.createdAt).toLocaleDateString(); daily[day]=(daily[day]||0)+1;});
-  const days=Object.keys(daily).sort();
-  const ctx2=document.getElementById('chartPelaporTren').getContext('2d');
+  chartPelaporJenis = new Chart(ctx1, {
+    type: 'doughnut',
+    data: { labels: Object.keys(jm), datasets: [{ data: Object.values(jm), backgroundColor: ['#28a745', '#0dcaf0', '#dc3545', '#ffc107', '#6f42c1', '#6c757d', '#fd7e14'] }] },
+    options: { responsive: true }
+  });
+  const daily = {};
+  reports.forEach(r => {
+    const day = new Date(r.createdAt).toLocaleDateString();
+    daily[day] = (daily[day] || 0) + 1;
+  });
+  const days = Object.keys(daily).sort();
+  const ctx2 = document.getElementById('chartPelaporTren').getContext('2d');
   if (chartPelaporTren) chartPelaporTren.destroy();
-  chartPelaporTren = new Chart(ctx2,{type:'line',data:{labels:days,datasets:[{label:'Laporan',data:days.map(d=>daily[d]),borderColor:'#1e7e34',fill:false,tension:0.2}]},options:{responsive:true}});
-  const total=myReports.length, menunggu=myReports.filter(r=>r.status==='menunggu').length, diproses=myReports.filter(r=>r.status==='diterima'||r.status==='dalam_perjalanan').length, selesai=myReports.filter(r=>r.status==='selesai').length;
-  document.getElementById('statPelapor').innerHTML = `<div class="row text-center"><div class="col-3"><div class="stat-card stat-total"><h4>${total}</h4><small>Total</small></div></div><div class="col-3"><div class="stat-card stat-menunggu"><h4>${menunggu}</h4><small>Menunggu</small></div></div><div class="col-3"><div class="stat-card stat-diproses"><h4>${diproses}</h4><small>Diproses</small></div></div><div class="col-3"><div class="stat-card stat-selesai"><h4>${selesai}</h4><small>Selesai</small></div></div></div>`;
+  chartPelaporTren = new Chart(ctx2, {
+    type: 'line',
+    data: { labels: days, datasets: [{ label: 'Laporan', data: days.map(d => daily[d]), borderColor: '#1e7e34', fill: false, tension: 0.2 }] },
+    options: { responsive: true }
+  });
+  const total = reports.length,
+    menunggu = reports.filter(r => r.status === 'menunggu').length,
+    diproses = reports.filter(r => r.status === 'diterima' || r.status === 'dalam_perjalanan').length,
+    selesai = reports.filter(r => r.status === 'selesai').length;
+  document.getElementById('statPelapor').innerHTML = `
+    <div class="row text-center">
+      <div class="col-3"><div class="stat-card stat-total"><h4>${total}</h4><small>Total</small></div></div>
+      <div class="col-3"><div class="stat-card stat-menunggu"><h4>${menunggu}</h4><small>Menunggu</small></div></div>
+      <div class="col-3"><div class="stat-card stat-diproses"><h4>${diproses}</h4><small>Diproses</small></div></div>
+      <div class="col-3"><div class="stat-card stat-selesai"><h4>${selesai}</h4><small>Selesai</small></div></div>
+    </div>
+  `;
 }
 
-// --- PETA PELAPOR ---
+// Peta Pelapor
 function initMapPelapor() {
   if (mapPelapor) mapPelapor.remove();
-  mapPelapor = L.map('mapPelapor').setView([-7.5755,110.8243],13);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapPelapor);
-  L.marker([-7.5755,110.8243]).addTo(mapPelapor).bindPopup('📍 Kantor Pengelola');
+  mapPelapor = L.map('mapPelapor').setView([-7.5755, 110.8243], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapPelapor);
+  L.marker([-7.5755, 110.8243]).addTo(mapPelapor).bindPopup('📍 Kantor Pengelola');
 }
-function updateFleetPelapor(reports) {
+
+function updateFleetPelapor() {
   if (!mapPelapor) return;
   mapPelapor.eachLayer(function(layer) {
     if (layer._popup && layer._popup.getContent() && layer._popup.getContent().includes('Status:')) mapPelapor.removeLayer(layer);
   });
-  getFleet((fleet) => {
-    const userReports = reports.filter(r => r.user === currentUser.username && r.lat && r.lng);
-    userReports.forEach(r => {
-      const popup = `<b>${r.jenis}</b><br>${r.alamat}<br>Status: ${r.status}${r.status==='selesai'?'<br>Durasi: '+getDuration(r):''}`;
-      const marker = createLetterMarker(r.lat, r.lng, r.jenis, r.status, popup);
-      marker.addTo(mapPelapor);
-    });
-    const activeReport = userReports.find(r => r.status === 'dalam_perjalanan' || r.status === 'selesai');
-    const containerInfo = document.getElementById('infoArmadaPelapor');
-    if (!activeReport) {
-      if (fleetMarkerPelapor) { mapPelapor.removeLayer(fleetMarkerPelapor); fleetMarkerPelapor = null; }
-      if (fleetPolyline) { mapPelapor.removeLayer(fleetPolyline); fleetPolyline = null; }
-      if (containerInfo) containerInfo.innerHTML = '<p class="text-muted">Tidak ada armada aktif.</p>';
-      return;
-    }
-    const fleetData = fleet[activeReport.id];
-    if (!fleetData || !fleetData.lat || !fleetData.lng) {
-      if (fleetMarkerPelapor) { mapPelapor.removeLayer(fleetMarkerPelapor); fleetMarkerPelapor = null; }
-      if (fleetPolyline) { mapPelapor.removeLayer(fleetPolyline); fleetPolyline = null; }
-      if (containerInfo) containerInfo.innerHTML = '<p class="text-muted">Armada belum bergerak.</p>';
-      return;
-    }
-    let armadaNama='-', petugasNama='-';
-    if (activeReport.armadaId) {
-      getArmada((armadaList) => {
-        const a = armadaList.find(ar=>ar.id===activeReport.armadaId);
-        if (a) armadaNama = a.nama;
-      });
-    }
-    if (activeReport.petugasId) {
-      getPetugas((petugasList) => {
-        const p = petugasList.find(pe=>pe.id===activeReport.petugasId);
-        if (p) petugasNama = p.nama;
-      });
-    }
-    const isArrived = activeReport.status === 'selesai';
-    const statusText = isArrived ? '✔ telah tiba' : 'sedang menuju';
-    const iconClass = isArrived ? 'fleet-marker-arrived' : 'fleet-marker';
-    if (containerInfo) containerInfo.innerHTML = `<div class="alert alert-${isArrived?'success':'info'}"><i class="fas fa-truck"></i> <strong>${armadaNama}</strong> (${petugasNama}) ${statusText}.</div>`;
-    if (!fleetMarkerPelapor) {
-      fleetMarkerPelapor = L.marker([fleetData.lat,fleetData.lng],{icon:L.divIcon({className:iconClass,iconSize:[24,24]})}).addTo(mapPelapor).bindPopup(`🚚 ${armadaNama} (${petugasNama}) ${isArrived?'✔ Tiba':'→ Menuju'}`);
-    } else {
-      fleetMarkerPelapor.setLatLng([fleetData.lat,fleetData.lng]);
-      fleetMarkerPelapor.setPopupContent(`🚚 ${armadaNama} (${petugasNama}) ${isArrived?'✔ Tiba':'→ Menuju'}`);
-      fleetMarkerPelapor.setIcon(L.divIcon({className:iconClass,iconSize:[24,24]}));
-    }
-    if (!isArrived) {
-      const target=[activeReport.lat,activeReport.lng];
-      if (target[0] && target[1]) {
-        if (!fleetPolyline) fleetPolyline = L.polyline([[fleetData.lat,fleetData.lng],target],{color:'#dc3545',dashArray:'6,8',weight:4}).addTo(mapPelapor);
-        else fleetPolyline.setLatLngs([[fleetData.lat,fleetData.lng],target]);
-      }
-    } else { if (fleetPolyline) { mapPelapor.removeLayer(fleetPolyline); fleetPolyline = null; } }
+  const fleet = getFleet();
+  const reports = getReports().filter(r => r.user === currentUser.username && r.lat && r.lng);
+  reports.forEach(r => {
+    const popup = `<b>${r.jenis}</b><br>${r.alamat}<br>Status: ${r.status}${r.status === 'selesai' ? '<br>Durasi: ' + getDuration(r) : ''}`;
+    const marker = createLetterMarker(r.lat, r.lng, r.jenis, r.status, popup);
+    marker.addTo(mapPelapor);
   });
+  const activeReport = reports.find(r => r.status === 'dalam_perjalanan' || r.status === 'selesai');
+  const containerInfo = document.getElementById('infoArmadaPelapor');
+  if (!activeReport) {
+    if (fleetMarkerPelapor) { mapPelapor.removeLayer(fleetMarkerPelapor);
+      fleetMarkerPelapor = null; }
+    if (fleetPolyline) { mapPelapor.removeLayer(fleetPolyline);
+      fleetPolyline = null; }
+    if (containerInfo) containerInfo.innerHTML = '<p class="text-muted">Tidak ada armada aktif.</p>';
+    return;
+  }
+  const fleetData = fleet[activeReport.id];
+  if (!fleetData || !fleetData.lat || !fleetData.lng) {
+    if (fleetMarkerPelapor) { mapPelapor.removeLayer(fleetMarkerPelapor);
+      fleetMarkerPelapor = null; }
+    if (fleetPolyline) { mapPelapor.removeLayer(fleetPolyline);
+      fleetPolyline = null; }
+    if (containerInfo) containerInfo.innerHTML = '<p class="text-muted">Armada belum bergerak.</p>';
+    return;
+  }
+  let armadaNama = '-',
+    petugasNama = '-';
+  if (activeReport.armadaId) {
+    const a = getArmada().find(ar => ar.id === activeReport.armadaId);
+    if (a) armadaNama = a.nama;
+  }
+  if (activeReport.petugasId) {
+    const p = getPetugas().find(pe => pe.id === activeReport.petugasId);
+    if (p) petugasNama = p.nama;
+  }
+  const isArrived = activeReport.status === 'selesai';
+  const statusText = isArrived ? '✔ telah tiba' : 'sedang menuju';
+  const iconClass = isArrived ? 'fleet-marker-arrived' : 'fleet-marker';
+  if (containerInfo) containerInfo.innerHTML = `<div class="alert alert-${isArrived ? 'success' : 'info'}"><i class="fas fa-truck"></i> <strong>${armadaNama}</strong> (${petugasNama}) ${statusText}.</div>`;
+  if (!fleetMarkerPelapor) {
+    fleetMarkerPelapor = L.marker([fleetData.lat, fleetData.lng], { icon: L.divIcon({ className: iconClass, iconSize: [24, 24] }) }).addTo(mapPelapor).bindPopup(`🚚 ${armadaNama} (${petugasNama}) ${isArrived ? '✔ Tiba' : '→ Menuju'}`);
+  } else {
+    fleetMarkerPelapor.setLatLng([fleetData.lat, fleetData.lng]);
+    fleetMarkerPelapor.setPopupContent(`🚚 ${armadaNama} (${petugasNama}) ${isArrived ? '✔ Tiba' : '→ Menuju'}`);
+    fleetMarkerPelapor.setIcon(L.divIcon({ className: iconClass, iconSize: [24, 24] }));
+  }
+  if (!isArrived) {
+    const target = [activeReport.lat, activeReport.lng];
+    if (target[0] && target[1]) {
+      if (!fleetPolyline) fleetPolyline = L.polyline([
+        [fleetData.lat, fleetData.lng],
+        target
+      ], { color: '#dc3545', dashArray: '6,8', weight: 4 }).addTo(mapPelapor);
+      else fleetPolyline.setLatLngs([
+        [fleetData.lat, fleetData.lng],
+        target
+      ]);
+    }
+  } else { if (fleetPolyline) { mapPelapor.removeLayer(fleetPolyline);
+      fleetPolyline = null; } }
 }
 
 // ============================================================
 //  FUNGSI PENERIMA
 // ============================================================
-function renderSemuaLaporan(reports) {
+function renderSemuaLaporan() {
   const container = document.getElementById('daftarLaporan');
+  const reports = getReports();
   document.getElementById('totalLaporan').textContent = reports.length;
   if (!reports.length) { container.innerHTML = '<p class="text-muted">Belum ada laporan.</p>'; return; }
   let html = `<table class="table table-hover"><thead><tr><th>Jenis</th><th>Alamat</th><th>Status</th><th>Pelapor</th><th>Armada</th><th>Durasi</th><th>Centang</th><th>Aksi</th></tr></thead><tbody>`;
-  reports.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  reports.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   reports.forEach(r => {
     const cls = r.status === 'menunggu' ? 'warning' : r.status === 'diterima' ? 'info' : r.status === 'dalam_perjalanan' ? 'primary' : 'success';
-    let armadaNama='-', petugasNama='-';
+    let armadaNama = '-',
+      petugasNama = '-';
     if (r.armadaId) {
-      getArmada((armadaList) => { const a = armadaList.find(ar=>ar.id===r.armadaId); if (a) armadaNama = a.nama; });
-      getPetugas((petugasList) => { const p = petugasList.find(pe=>pe.id===r.petugasId); if (p) petugasNama = p.nama; });
+      const a = getArmada().find(ar => ar.id === r.armadaId);
+      if (a) armadaNama = a.nama;
+      const p = getPetugas().find(pe => pe.id === r.petugasId);
+      if (p) petugasNama = p.nama;
     }
     const statusLabel = r.status === 'selesai' ? '✔ Selesai (Tiba)' : r.status;
     const durasi = r.status === 'selesai' ? getDuration(r) : '-';
     const checked = r.checked ? '✅' : '❌';
     html += `<tr><td>${r.jenis}</td><td>${r.alamat}</td><td><span class="badge bg-${cls} badge-status">${statusLabel}</span></td><td>${r.user}</td><td>${armadaNama} (${petugasNama})</td><td><span class="duration-badge">${durasi}</span></td><td>${checked}</td><td>
       <select class="form-select form-select-sm status-update" data-id="${r.id}">
-        <option value="menunggu" ${r.status==='menunggu'?'selected':''}>Menunggu</option>
-        <option value="diterima" ${r.status==='diterima'?'selected':''}>Diterima</option>
-        <option value="dalam_perjalanan" ${r.status==='dalam_perjalanan'?'selected':''}>Dalam Perjalanan</option>
-        <option value="selesai" ${r.status==='selesai'?'selected':''}>Selesai (Tiba)</option>
+        <option value="menunggu" ${r.status === 'menunggu' ? 'selected' : ''}>Menunggu</option>
+        <option value="diterima" ${r.status === 'diterima' ? 'selected' : ''}>Diterima</option>
+        <option value="dalam_perjalanan" ${r.status === 'dalam_perjalanan' ? 'selected' : ''}>Dalam Perjalanan</option>
+        <option value="selesai" ${r.status === 'selesai' ? 'selected' : ''}>Selesai (Tiba)</option>
       </select>
       ${r.status === 'menunggu' ? `<button class="btn btn-sm btn-success kirim-armada mt-1" data-id="${r.id}"><i class="fas fa-truck"></i> Kirim</button>` : ''}
       ${r.status === 'selesai' ? `<button class="btn btn-sm btn-danger hapus-laporan mt-1" data-id="${r.id}"><i class="fas fa-trash"></i> Hapus</button>` : ''}
@@ -912,51 +813,51 @@ function renderSemuaLaporan(reports) {
   html += `</tbody></table>`;
   container.innerHTML = html;
 
-  // Event handler update status
   container.querySelectorAll('.status-update').forEach(sel => {
     sel.addEventListener('change', function() {
       const id = parseInt(this.dataset.id);
       const newStatus = this.value;
-      getReports((all) => {
-        const idx = all.findIndex(item => item.id === id);
-        if (idx !== -1) {
-          all[idx].status = newStatus;
-          all[idx].updatedAt = new Date().toISOString();
-          if (newStatus === 'selesai') {
-            const r = all[idx];
-            getFleet((fleet) => {
-              if (fleet[id]) {
-                fleet[id].lat = r.lat;
-                fleet[id].lng = r.lng;
-                fleet[id].active = false;
-                fleet[id].arrived = true;
-                setFleet(fleet);
-              }
-              setTimeout(() => {
-                getArmada((armada) => {
-                  const a = armada.find(ar=>ar.id===r.armadaId);
-                  if (a) a.status = 'kosong';
-                  setArmada(armada);
-                });
-                getPetugas((petugas) => {
-                  const p = petugas.find(pe=>pe.id===r.petugasId);
-                  if (p) p.status = 'kosong';
-                  setPetugas(petugas);
-                });
-                getFleet((fleet2) => {
-                  delete fleet2[id];
-                  setFleet(fleet2);
-                });
-              }, 3000);
-            });
+      let reports = getReports();
+      const idx = reports.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        reports[idx].status = newStatus;
+        reports[idx].updatedAt = new Date().toISOString();
+        if (newStatus === 'selesai') {
+          const r = reports[idx];
+          let fleet = getFleet();
+          if (fleet[id]) {
+            fleet[id].lat = r.lat;
+            fleet[id].lng = r.lng;
+            fleet[id].active = false;
+            fleet[id].arrived = true;
+            setFleet(fleet);
           }
-          setReports(all);
+          setTimeout(() => {
+            let armada = getArmada();
+            const a = armada.find(ar => ar.id === r.armadaId);
+            if (a) a.status = 'kosong';
+            setArmada(armada);
+            let petugas = getPetugas();
+            const p = petugas.find(pe => pe.id === r.petugasId);
+            if (p) p.status = 'kosong';
+            setPetugas(petugas);
+            let fleet2 = getFleet();
+            delete fleet2[id];
+            setFleet(fleet2);
+            renderArmadaPetugas();
+            updateMapPenerima();
+          }, 3000);
         }
-      });
+        setReports(reports);
+        renderSemuaLaporan();
+        renderCharts();
+        renderLaporanBulanan();
+        renderArmadaPetugas();
+        updateMapPenerima();
+      }
     });
   });
 
-  // Kirim armada
   container.querySelectorAll('.kirim-armada').forEach(btn => {
     btn.addEventListener('click', function() {
       const id = parseInt(this.dataset.id);
@@ -964,174 +865,211 @@ function renderSemuaLaporan(reports) {
     });
   });
 
-  // Hapus laporan
   container.querySelectorAll('.hapus-laporan').forEach(btn => {
     btn.addEventListener('click', function() {
       const id = parseInt(this.dataset.id);
       if (confirm('Yakin hapus laporan yang sudah selesai ini?')) {
-        getReports((all) => {
-          all = all.filter(item => item.id !== id);
-          setReports(all);
-          getFleet((fleet) => {
-            delete fleet[id];
-            setFleet(fleet);
-            flash('Laporan dihapus.','success');
-          });
-        });
+        let reports = getReports();
+        reports = reports.filter(item => item.id !== id);
+        setReports(reports);
+        let fleet = getFleet();
+        delete fleet[id];
+        setFleet(fleet);
+        renderSemuaLaporan();
+        renderCharts();
+        renderLaporanBulanan();
+        updateMapPenerima();
+        flash('Laporan dihapus.', 'success');
       }
     });
   });
 }
 
-// === KIRIM ARMADA (pilih armada & petugas) ===
 function showPilihArmadaPetugas(reportId) {
-  getArmada((armadaList) => {
-    const armadaKosong = armadaList.filter(a => a.status === 'kosong');
-    getPetugas((petugasList) => {
-      const petugasKosong = petugasList.filter(p => p.status === 'kosong');
-      const modalHtml = `
-        <div class="modal fade" id="modalPilihArmada" tabindex="-1">
-          <div class="modal-dialog">
-            <div class="modal-content">
-              <div class="modal-header" style="background:linear-gradient(135deg,#1e7e34,#2eac4e);color:#fff;">
-                <h5 class="modal-title"><i class="fas fa-truck"></i> Pilih Armada & Petugas</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-              </div>
-              <div class="modal-body">
-                <div class="mb-3"><label>Armada</label><select id="pilihArmada" class="form-select">${armadaKosong.length ? armadaKosong.map(a=>`<option value="${a.id}">${a.nama}</option>`).join('') : '<option value="">Tidak ada</option>'}</select></div>
-                <div class="mb-3"><label>Petugas</label><select id="pilihPetugas" class="form-select">${petugasKosong.length ? petugasKosong.map(p=>`<option value="${p.id}">${p.nama}</option>`).join('') : '<option value="">Tidak ada</option>'}</select></div>
-              </div>
-              <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button class="btn btn-success" id="konfirmKirimArmada" data-id="${reportId}">Kirim</button>
-              </div>
-            </div>
+  const armadaKosong = getArmada().filter(a => a.status === 'kosong');
+  const petugasKosong = getPetugas().filter(p => p.status === 'kosong');
+  const modalHtml = `
+    <div class="modal fade" id="modalPilihArmada" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header" style="background:linear-gradient(135deg,#1e7e34,#2eac4e);color:#fff;">
+            <h5 class="modal-title"><i class="fas fa-truck"></i> Pilih Armada & Petugas</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3"><label>Armada</label><select id="pilihArmada" class="form-select">${armadaKosong.length ? armadaKosong.map(a => `<option value="${a.id}">${a.nama}</option>`).join('') : '<option value="">Tidak ada</option>'}</select></div>
+            <div class="mb-3"><label>Petugas</label><select id="pilihPetugas" class="form-select">${petugasKosong.length ? petugasKosong.map(p => `<option value="${p.id}">${p.nama}</option>`).join('') : '<option value="">Tidak ada</option>'}</select></div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button class="btn btn-success" id="konfirmKirimArmada" data-id="${reportId}">Kirim</button>
           </div>
         </div>
-      `;
-      const oldModal = document.getElementById('modalPilihArmada');
-      if (oldModal) oldModal.remove();
-      document.body.insertAdjacentHTML('beforeend', modalHtml);
-      const modal = new bootstrap.Modal(document.getElementById('modalPilihArmada'));
-      modal.show();
+      </div>
+    </div>
+  `;
+  const oldModal = document.getElementById('modalPilihArmada');
+  if (oldModal) oldModal.remove();
+  document.body.insertAdjacentHTML('beforeend', modalHtml);
+  const modal = new bootstrap.Modal(document.getElementById('modalPilihArmada'));
+  modal.show();
 
-      document.getElementById('konfirmKirimArmada').addEventListener('click', function() {
-        const armadaId = parseInt(document.getElementById('pilihArmada').value);
-        const petugasId = parseInt(document.getElementById('pilihPetugas').value);
-        if (!armadaId || !petugasId) { flash('Pilih armada dan petugas!','danger'); return; }
-        // Update status
-        getArmada((armada) => {
-          const a = armada.find(ar=>ar.id===armadaId);
-          if (a) a.status = 'dipakai';
-          setArmada(armada);
-        });
-        getPetugas((petugas) => {
-          const p = petugas.find(pe=>pe.id===petugasId);
-          if (p) p.status = 'bekerja';
-          setPetugas(petugas);
-        });
-        getReports((reports) => {
-          const idx = reports.findIndex(r => r.id === reportId);
-          if (idx !== -1) {
-            reports[idx].armadaId = armadaId;
-            reports[idx].petugasId = petugasId;
-            reports[idx].status = 'dalam_perjalanan';
-            reports[idx].updatedAt = new Date().toISOString();
-            setReports(reports);
-            getFleet((fleet) => {
-              const report = reports[idx];
-              fleet[reportId] = {
-                lat: -7.5755,
-                lng: 110.8243,
-                targetLat: report.lat,
-                targetLng: report.lng,
-                active: true,
-                arrived: false
-              };
-              setFleet(fleet);
-              flash('Armada dikirim!','success');
-              modal.hide();
-              startFleetAnimation();
-            });
-          }
-        });
-      });
-    });
-  });
-}
-
-function startFleetAnimation() {
-  if (animInterval) clearInterval(animInterval);
-  animInterval = setInterval(() => {
-    getFleet((fleet) => {
-      let updated = false;
-      for (let id in fleet) {
-        const f = fleet[id];
-        if (!f.active) continue;
-        const dx = f.targetLat - f.lat, dy = f.targetLng - f.lng;
-        const dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist < 0.0003) {
-          f.active = false; f.arrived = true; f.lat = f.targetLat; f.lng = f.targetLng;
-          getReports((reports) => {
-            const idx = reports.findIndex(r => r.id == id);
-            if (idx !== -1) {
-              reports[idx].status = 'selesai';
-              reports[idx].updatedAt = new Date().toISOString();
-              setReports(reports);
+  document.getElementById('konfirmKirimArmada').addEventListener('click', function() {
+    const armadaId = parseInt(document.getElementById('pilihArmada').value);
+    const petugasId = parseInt(document.getElementById('pilihPetugas').value);
+    if (!armadaId || !petugasId) { flash('Pilih armada dan petugas!', 'danger'); return; }
+    let armada = getArmada();
+    const a = armada.find(ar => ar.id === armadaId);
+    if (a) a.status = 'dipakai';
+    setArmada(armada);
+    let petugas = getPetugas();
+    const p = petugas.find(pe => pe.id === petugasId);
+    if (p) p.status = 'bekerja';
+    setPetugas(petugas);
+    let reports = getReports();
+    const idx = reports.findIndex(r => r.id === reportId);
+    if (idx !== -1) {
+      reports[idx].armadaId = armadaId;
+      reports[idx].petugasId = petugasId;
+      reports[idx].status = 'dalam_perjalanan';
+      reports[idx].updatedAt = new Date().toISOString();
+      setReports(reports);
+      let fleet = getFleet();
+      const report = reports[idx];
+      fleet[reportId] = {
+        lat: -7.5755,
+        lng: 110.8243,
+        targetLat: report.lat,
+        targetLng: report.lng,
+        active: true,
+        arrived: false
+      };
+      setFleet(fleet);
+      flash('Armada dikirim!', 'success');
+      modal.hide();
+      if (animInterval) clearInterval(animInterval);
+      animInterval = setInterval(() => {
+        let fleetNow = getFleet();
+        let updated = false;
+        for (let id in fleetNow) {
+          const f = fleetNow[id];
+          if (!f.active) continue;
+          const dx = f.targetLat - f.lat,
+            dy = f.targetLng - f.lng;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 0.0003) {
+            f.active = false;
+            f.arrived = true;
+            f.lat = f.targetLat;
+            f.lng = f.targetLng;
+            let reportsNow = getReports();
+            const idx2 = reportsNow.findIndex(r => r.id == id);
+            if (idx2 !== -1) {
+              reportsNow[idx2].status = 'selesai';
+              reportsNow[idx2].updatedAt = new Date().toISOString();
+              setReports(reportsNow);
             }
-          });
-          updated = true; continue;
+            updated = true;
+            continue;
+          }
+          const step = 0.0002;
+          f.lat += (dx / dist) * step;
+          f.lng += (dy / dist) * step;
+          updated = true;
         }
-        const step = 0.0002;
-        f.lat += (dx/dist)*step; f.lng += (dy/dist)*step;
-        updated = true;
-      }
-      if (updated) setFleet(fleet);
-      let hasActive = false;
-      for (let id in fleet) if (fleet[id].active) hasActive = true;
-      if (!hasActive) {
-        clearInterval(animInterval);
-        animInterval = null;
-      }
-    });
-  }, 2000);
+        if (updated) setFleet(fleetNow);
+        renderSemuaLaporan();
+        renderCharts();
+        renderLaporanBulanan();
+        renderArmadaPetugas();
+        updateMapPenerima();
+        let hasActive = false;
+        for (let id in fleetNow) if (fleetNow[id].active) hasActive = true;
+        if (!hasActive) {
+          clearInterval(animInterval);
+          animInterval = null;
+          renderSemuaLaporan();
+          renderCharts();
+          renderArmadaPetugas();
+          updateMapPenerima();
+        }
+      }, 2000);
+    }
+  });
 }
 
 // ============================================================
 //  GRAFIK PENERIMA
 // ============================================================
-let chartStatus=null, chartJenis=null, chartBulanan=null, chartHarian=null;
-function renderCharts(reports) {
-  const sc = { menunggu:0, diterima:0, dalam_perjalanan:0, selesai:0 };
-  reports.forEach(r=>{if(sc.hasOwnProperty(r.status)) sc[r.status]++;});
-  const ctx1=document.getElementById('chartStatus').getContext('2d');
+let chartStatus = null,
+  chartJenis = null,
+  chartBulanan = null,
+  chartHarian = null;
+
+function renderCharts() {
+  const reports = getReports();
+  const sc = { menunggu: 0, diterima: 0, dalam_perjalanan: 0, selesai: 0 };
+  reports.forEach(r => { if (sc.hasOwnProperty(r.status)) sc[r.status]++; });
+  const ctx1 = document.getElementById('chartStatus').getContext('2d');
   if (chartStatus) chartStatus.destroy();
-  chartStatus = new Chart(ctx1,{type:'doughnut',data:{labels:['Menunggu','Diterima','Perjalanan','Selesai'],datasets:[{data:[sc.menunggu,sc.diterima,sc.dalam_perjalanan,sc.selesai],backgroundColor:['#ff9800','#00bcd4','#2196f3','#4caf50']}]},options:{responsive:true}});
-  const jm={}; reports.forEach(r=>{jm[r.jenis]=(jm[r.jenis]||0)+1;});
-  const ctx2=document.getElementById('chartJenis').getContext('2d');
+  chartStatus = new Chart(ctx1, {
+    type: 'doughnut',
+    data: { labels: ['Menunggu', 'Diterima', 'Perjalanan', 'Selesai'], datasets: [{ data: [sc.menunggu, sc.diterima, sc.dalam_perjalanan, sc.selesai], backgroundColor: ['#ff9800', '#00bcd4', '#2196f3', '#4caf50'] }] },
+    options: { responsive: true }
+  });
+  const jm = {};
+  reports.forEach(r => { jm[r.jenis] = (jm[r.jenis] || 0) + 1; });
+  const ctx2 = document.getElementById('chartJenis').getContext('2d');
   if (chartJenis) chartJenis.destroy();
-  chartJenis = new Chart(ctx2,{type:'bar',data:{labels:Object.keys(jm),datasets:[{label:'Jumlah',data:Object.values(jm),backgroundColor:'#28a745'}]},options:{responsive:true}});
+  chartJenis = new Chart(ctx2, {
+    type: 'bar',
+    data: { labels: Object.keys(jm), datasets: [{ label: 'Jumlah', data: Object.values(jm), backgroundColor: '#28a745' }] },
+    options: { responsive: true }
+  });
 }
-function renderLaporanBulanan(reports) {
-  const now = new Date(), bulan = now.getMonth(), tahun = now.getFullYear();
-  const bulanan = reports.filter(r=>{const d=new Date(r.createdAt); return d.getMonth()===bulan && d.getFullYear()===tahun;});
+
+function renderLaporanBulanan() {
+  const now = new Date(),
+    bulan = now.getMonth(),
+    tahun = now.getFullYear();
+  const reports = getReports().filter(r => {
+    const d = new Date(r.createdAt);
+    return d.getMonth() === bulan && d.getFullYear() === tahun;
+  });
   const container = document.getElementById('laporanBulanan');
-  if (!bulanan.length) container.innerHTML = '<p class="text-muted">Tidak ada laporan bulan ini.</p>';
+  if (!reports.length) container.innerHTML = '<p class="text-muted">Tidak ada laporan bulan ini.</p>';
   else {
     let html = `<table class="table table-sm table-striped"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Alamat</th><th>Status</th></tr></thead><tbody>`;
-    bulanan.sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
-    bulanan.forEach(r=>{const cls=r.status==='menunggu'?'warning':r.status==='diterima'?'info':r.status==='dalam_perjalanan'?'primary':'success'; html += `<tr><td>${new Date(r.createdAt).toLocaleDateString()}</td><td>${r.jenis}</td><td>${r.alamat}</td><td><span class="badge bg-${cls}">${r.status}</span></td></tr>`;});
-    html += `</tbody></table>`; container.innerHTML = html;
+    reports.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+    reports.forEach(r => {
+      const cls = r.status === 'menunggu' ? 'warning' : r.status === 'diterima' ? 'info' : r.status === 'dalam_perjalanan' ? 'primary' : 'success';
+      html += `<tr><td>${new Date(r.createdAt).toLocaleDateString()}</td><td>${r.jenis}</td><td>${r.alamat}</td><td><span class="badge bg-${cls}">${r.status}</span></td></tr>`;
+    });
+    html += `</tbody></table>`;
+    container.innerHTML = html;
   }
-  const jb={}; bulanan.forEach(r=>{jb[r.jenis]=(jb[r.jenis]||0)+1;});
-  const ctx3=document.getElementById('chartBulanan').getContext('2d');
+  const jb = {};
+  reports.forEach(r => { jb[r.jenis] = (jb[r.jenis] || 0) + 1; });
+  const ctx3 = document.getElementById('chartBulanan').getContext('2d');
   if (chartBulanan) chartBulanan.destroy();
-  chartBulanan = new Chart(ctx3,{type:'pie',data:{labels:Object.keys(jb),datasets:[{data:Object.values(jb),backgroundColor:['#28a745','#0dcaf0','#dc3545','#ffc107','#6f42c1','#6c757d','#fd7e14']}]},options:{responsive:true}});
-  const daily={}; bulanan.forEach(r=>{const day=new Date(r.createdAt).toLocaleDateString(); daily[day]=(daily[day]||0)+1;});
-  const days=Object.keys(daily).sort();
-  const ctx4=document.getElementById('chartHarian').getContext('2d');
+  chartBulanan = new Chart(ctx3, {
+    type: 'pie',
+    data: { labels: Object.keys(jb), datasets: [{ data: Object.values(jb), backgroundColor: ['#28a745', '#0dcaf0', '#dc3545', '#ffc107', '#6f42c1', '#6c757d', '#fd7e14'] }] },
+    options: { responsive: true }
+  });
+  const daily = {};
+  reports.forEach(r => {
+    const day = new Date(r.createdAt).toLocaleDateString();
+    daily[day] = (daily[day] || 0) + 1;
+  });
+  const days = Object.keys(daily).sort();
+  const ctx4 = document.getElementById('chartHarian').getContext('2d');
   if (chartHarian) chartHarian.destroy();
-  chartHarian = new Chart(ctx4,{type:'line',data:{labels:days,datasets:[{label:'Laporan',data:days.map(d=>daily[d]),borderColor:'#28a745',fill:false}]},options:{responsive:true}});
+  chartHarian = new Chart(ctx4, {
+    type: 'line',
+    data: { labels: days, datasets: [{ label: 'Laporan', data: days.map(d => daily[d]), borderColor: '#28a745', fill: false }] },
+    options: { responsive: true }
+  });
 }
 
 // ============================================================
@@ -1139,138 +1077,168 @@ function renderLaporanBulanan(reports) {
 // ============================================================
 function initMapPenerima() {
   if (mapPenerima) mapPenerima.remove();
-  mapPenerima = L.map('mapPenerima').setView([-7.5755,110.8243],13);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapPenerima);
-  L.marker([-7.5755,110.8243]).addTo(mapPenerima).bindPopup('📍 Kantor Pengelola');
+  mapPenerima = L.map('mapPenerima').setView([-7.5755, 110.8243], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapPenerima);
+  L.marker([-7.5755, 110.8243]).addTo(mapPenerima).bindPopup('📍 Kantor Pengelola');
+  updateMapPenerima();
 }
-function updateMapPenerima(reports) {
+
+function updateMapPenerima() {
   if (!mapPenerima) return;
   mapPenerima.eachLayer(function(layer) {
     if (layer._popup && layer._popup.getContent() && (layer._popup.getContent().includes('Status:') || layer._popup.getContent().includes('Armada'))) mapPenerima.removeLayer(layer);
   });
-  reports.filter(r=>r.lat && r.lng).forEach(r => {
-    const popup = `<b>${r.jenis}</b><br>${r.alamat}<br>Status: ${r.status==='selesai'?'✔ Tiba':r.status}<br>Durasi: ${r.status==='selesai'?getDuration(r):'-'}`;
+  const reports = getReports().filter(r => r.lat && r.lng);
+  reports.forEach(r => {
+    const popup = `<b>${r.jenis}</b><br>${r.alamat}<br>Status: ${r.status === 'selesai' ? '✔ Tiba' : r.status}<br>Durasi: ${r.status === 'selesai' ? getDuration(r) : '-'}`;
     const marker = createLetterMarker(r.lat, r.lng, r.jenis, r.status, popup);
     marker.addTo(mapPenerima);
   });
-  getFleet((fleet) => {
-    for (let id in fleet) {
-      const f = fleet[id];
-      if (f.active || f.arrived) {
-        const report = reports.find(r=>r.id==id);
-        let armadaNama='-', petugasNama='-';
-        let iconClass = f.arrived ? 'fleet-marker-arrived' : 'fleet-marker';
-        let label = f.arrived ? '✔ Tiba' : '→ Menuju';
-        if (report) {
-          getArmada((armadaList) => {
-            const a = armadaList.find(ar=>ar.id===report.armadaId);
-            if (a) armadaNama = a.nama;
-          });
-          getPetugas((petugasList) => {
-            const p = petugasList.find(pe=>pe.id===report.petugasId);
-            if (p) petugasNama = p.nama;
-          });
-          if (report.status === 'selesai') { iconClass = 'fleet-marker-arrived'; label = '✔ Tiba'; }
-        }
-        L.marker([f.lat || f.targetLat, f.lng || f.targetLng], {icon:L.divIcon({className:iconClass,iconSize:[24,24]})})
-          .addTo(mapPenerima).bindPopup(`🚚 ${armadaNama} (${petugasNama}) ${label}`);
+  const fleet = getFleet();
+  for (let id in fleet) {
+    const f = fleet[id];
+    if (f.active || f.arrived) {
+      const report = getReports().find(r => r.id == id);
+      let armadaNama = '-',
+        petugasNama = '-';
+      let iconClass = f.arrived ? 'fleet-marker-arrived' : 'fleet-marker';
+      let label = f.arrived ? '✔ Tiba' : '→ Menuju';
+      if (report) {
+        const a = getArmada().find(ar => ar.id === report.armadaId);
+        if (a) armadaNama = a.nama;
+        const p = getPetugas().find(pe => pe.id === report.petugasId);
+        if (p) petugasNama = p.nama;
+        if (report.status === 'selesai') { iconClass = 'fleet-marker-arrived';
+          label = '✔ Tiba'; }
       }
+      L.marker([f.lat || f.targetLat, f.lng || f.targetLng], { icon: L.divIcon({ className: iconClass, iconSize: [24, 24] }) })
+        .addTo(mapPenerima).bindPopup(`🚚 ${armadaNama} (${petugasNama}) ${label}`);
     }
-  });
+  }
 }
 
 // ============================================================
 //  REKAP
 // ============================================================
 function generateRekap() {
-  getReports((reports) => {
-    const checked = reports.filter(r => r.checked === true);
-    const container = document.getElementById('rekapContainer');
-    if (!checked.length) { container.innerHTML = '<p class="text-muted">Belum ada laporan dicentang.</p>'; return; }
-    // Sederhanakan: kita tampilkan data langsung tanpa grouping kompleks karena async
-    let html = `<h5 class="text-success"><i class="fas fa-chart-bar"></i> Rekap (${checked.length} laporan)</h5>
-      <div class="row mb-3">
-        <div class="col-md-4"><div class="stat-card stat-total"><h4>${checked.length}</h4><small>Total</small></div></div>
-        <div class="col-md-4"><div class="stat-card stat-selesai"><h4>${checked.filter(r=>r.status==='selesai').length}</h4><small>Selesai</small></div></div>
-        <div class="col-md-4"><div class="stat-card stat-diproses"><h4>${Math.round(checked.reduce((acc,r)=>acc+(getDuration(r)!=='-'?parseInt(getDuration(r)):0),0)/checked.length||0)} menit</h4><small>Rata-rata</small></div></div>
+  const reports = getReports().filter(r => r.checked === true);
+  const container = document.getElementById('rekapContainer');
+  if (!reports.length) { container.innerHTML = '<p class="text-muted">Belum ada laporan dicentang.</p>'; return; }
+  let html = `<h5 class="text-success"><i class="fas fa-chart-bar"></i> Rekap (${reports.length} laporan)</h5>
+    <div class="row mb-3">
+      <div class="col-md-4"><div class="stat-card stat-total"><h4>${reports.length}</h4><small>Total</small></div></div>
+      <div class="col-md-4"><div class="stat-card stat-selesai"><h4>${reports.filter(r => r.status === 'selesai').length}</h4><small>Selesai</small></div></div>
+      <div class="col-md-4"><div class="stat-card stat-diproses"><h4>${Math.round(reports.reduce((acc, r) => acc + (getDuration(r) !== '-' ? parseInt(getDuration(r)) : 0), 0) / reports.length || 0)} menit</h4><small>Rata-rata</small></div></div>
+    </div>
+    <div class="row">
+      <div class="col-md-6"><h6><i class="fas fa-truck"></i> Per Armada</h6>
+        ${(() => {
+          const byArmada = {};
+          reports.forEach(r => {
+            const armada = r.armadaId ? getArmada().find(a => a.id === r.armadaId) : null;
+            const nama = armada ? armada.nama : 'Tidak ada';
+            if (!byArmada[nama]) byArmada[nama] = { total: 0, list: [] };
+            byArmada[nama].total++;
+            byArmada[nama].list.push(r);
+          });
+          let out = '';
+          for (let nama in byArmada) {
+            out += `<div class="rekap-item"><strong>${nama}</strong> : ${byArmada[nama].total} laporan<br><small>${byArmada[nama].list.map(r => r.jenis).join(', ')}</small></div>`;
+          }
+          return out;
+        })()}
       </div>
-      <div class="row"><div class="col-md-6"><h6><i class="fas fa-truck"></i> Per Armada</h6><p class="text-muted">(Data armada dimuat otomatis)</p></div>
-      <div class="col-md-6"><h6><i class="fas fa-user-hard-hat"></i> Per Petugas</h6><p class="text-muted">(Data petugas dimuat otomatis)</p></div></div>
-      <button class="btn btn-sm btn-outline-success mt-3" onclick="window.print()"><i class="fas fa-print"></i> Cetak</button>`;
-    container.innerHTML = html;
-  });
+      <div class="col-md-6"><h6><i class="fas fa-user-hard-hat"></i> Per Petugas</h6>
+        ${(() => {
+          const byPetugas = {};
+          reports.forEach(r => {
+            const petugas = r.petugasId ? getPetugas().find(p => p.id === r.petugasId) : null;
+            const nama = petugas ? petugas.nama : 'Tidak ada';
+            if (!byPetugas[nama]) byPetugas[nama] = { total: 0, list: [] };
+            byPetugas[nama].total++;
+            byPetugas[nama].list.push(r);
+          });
+          let out = '';
+          for (let nama in byPetugas) {
+            out += `<div class="rekap-item"><strong>${nama}</strong> : ${byPetugas[nama].total} laporan<br><small>${byPetugas[nama].list.map(r => r.jenis).join(', ')}</small></div>`;
+          }
+          return out;
+        })()}
+      </div>
+    </div>
+    <button class="btn btn-sm btn-outline-success mt-3" onclick="window.print()"><i class="fas fa-print"></i> Cetak</button>`;
+  container.innerHTML = html;
 }
 
 // ============================================================
 //  KELOLA ARMADA & PETUGAS
 // ============================================================
 function renderArmadaPetugas() {
-  getArmada((armada) => {
-    document.getElementById('totalArmada').textContent = armada.length;
-    let htmlA = `<ul class="list-group">`;
-    armada.forEach(a => {
-      const badge = a.status==='kosong'?'success':'danger';
-      const disabled = a.status!=='kosong'?'disabled':'';
-      htmlA += `<li class="list-group-item"><span>${a.nama} <span class="badge bg-${badge}">${a.status}</span></span><button class="btn-hapus" onclick="hapusArmada(${a.id})" ${disabled}><i class="fas fa-trash"></i></button></li>`;
-    });
-    htmlA += `</ul>`;
-    document.getElementById('daftarArmada').innerHTML = htmlA;
+  const armada = getArmada();
+  const petugas = getPetugas();
+  document.getElementById('totalArmada').textContent = armada.length;
+  let htmlA = `<ul class="list-group">`;
+  armada.forEach(a => {
+    const badge = a.status === 'kosong' ? 'success' : 'danger';
+    const disabled = a.status !== 'kosong' ? 'disabled' : '';
+    htmlA += `<li class="list-group-item"><span>${a.nama} <span class="badge bg-${badge}">${a.status}</span></span><button class="btn-hapus" onclick="hapusArmada(${a.id})" ${disabled}><i class="fas fa-trash"></i></button></li>`;
   });
-  getPetugas((petugas) => {
-    document.getElementById('totalPetugas').textContent = petugas.length;
-    let htmlP = `<ul class="list-group">`;
-    petugas.forEach(p => {
-      const badge = p.status==='kosong'?'success':'danger';
-      const disabled = p.status!=='kosong'?'disabled':'';
-      htmlP += `<li class="list-group-item"><span>${p.nama} <span class="badge bg-${badge}">${p.status}</span></span><button class="btn-hapus" onclick="hapusPetugas(${p.id})" ${disabled}><i class="fas fa-trash"></i></button></li>`;
-    });
-    htmlP += `</ul>`;
-    document.getElementById('daftarPetugas').innerHTML = htmlP;
+  htmlA += `</ul>`;
+  document.getElementById('daftarArmada').innerHTML = htmlA;
+
+  document.getElementById('totalPetugas').textContent = petugas.length;
+  let htmlP = `<ul class="list-group">`;
+  petugas.forEach(p => {
+    const badge = p.status === 'kosong' ? 'success' : 'danger';
+    const disabled = p.status !== 'kosong' ? 'disabled' : '';
+    htmlP += `<li class="list-group-item"><span>${p.nama} <span class="badge bg-${badge}">${p.status}</span></span><button class="btn-hapus" onclick="hapusPetugas(${p.id})" ${disabled}><i class="fas fa-trash"></i></button></li>`;
   });
+  htmlP += `</ul>`;
+  document.getElementById('daftarPetugas').innerHTML = htmlP;
 }
 
 function hapusArmada(id) {
-  getArmada((armada) => {
-    const a = armada.find(ar=>ar.id===id);
-    if (!a) return;
-    if (a.status !== 'kosong') { flash('Armada sedang dipakai!','danger'); return; }
-    if (confirm(`Hapus "${a.nama}"?`)) {
-      setArmada(armada.filter(ar=>ar.id!==id));
-      flash('Armada dihapus!','success');
-    }
-  });
+  const armada = getArmada();
+  const a = armada.find(ar => ar.id === id);
+  if (!a) return;
+  if (a.status !== 'kosong') { flash('Armada sedang dipakai!', 'danger'); return; }
+  if (confirm(`Hapus "${a.nama}"?`)) {
+    setArmada(armada.filter(ar => ar.id !== id));
+    renderArmadaPetugas();
+    flash('Armada dihapus!', 'success');
+  }
 }
 function hapusPetugas(id) {
-  getPetugas((petugas) => {
-    const p = petugas.find(pe=>pe.id===id);
-    if (!p) return;
-    if (p.status !== 'kosong') { flash('Petugas sedang bekerja!','danger'); return; }
-    if (confirm(`Hapus "${p.nama}"?`)) {
-      setPetugas(petugas.filter(pe=>pe.id!==id));
-      flash('Petugas dihapus!','success');
-    }
-  });
+  const petugas = getPetugas();
+  const p = petugas.find(pe => pe.id === id);
+  if (!p) return;
+  if (p.status !== 'kosong') { flash('Petugas sedang bekerja!', 'danger'); return; }
+  if (confirm(`Hapus "${p.nama}"?`)) {
+    setPetugas(petugas.filter(pe => pe.id !== id));
+    renderArmadaPetugas();
+    flash('Petugas dihapus!', 'success');
+  }
 }
 function tambahArmada() {
   const nama = prompt('Nama armada:');
   if (nama) {
-    getArmada((armada) => {
-      const id = armada.length ? Math.max(...armada.map(a=>a.id))+1 : 1;
-      armada.push({id,nama,status:'kosong'});
-      setArmada(armada);
-      flash('Armada ditambahkan!','success');
-    });
+    let armada = getArmada();
+    const id = armada.length ? Math.max(...armada.map(a => a.id)) + 1 : 1;
+    armada.push({ id, nama, status: 'kosong' });
+    setArmada(armada);
+    renderArmadaPetugas();
+    flash('Armada ditambahkan!', 'success');
   }
 }
 function tambahPetugas() {
   const nama = prompt('Nama petugas:');
   if (nama) {
-    getPetugas((petugas) => {
-      const id = petugas.length ? Math.max(...petugas.map(p=>p.id))+1 : 1;
-      petugas.push({id,nama,status:'kosong'});
-      setPetugas(petugas);
-      flash('Petugas ditambahkan!','success');
-    });
+    let petugas = getPetugas();
+    const id = petugas.length ? Math.max(...petugas.map(p => p.id)) + 1 : 1;
+    petugas.push({ id, nama, status: 'kosong' });
+    setPetugas(petugas);
+    renderArmadaPetugas();
+    flash('Petugas ditambahkan!', 'success');
   }
 }
 
@@ -1279,14 +1247,20 @@ function tambahPetugas() {
 // ============================================================
 document.querySelectorAll('#pelaporTabs .nav-link').forEach(tab => {
   tab.addEventListener('shown.bs.tab', function(e) {
-    if (this.getAttribute('href') === '#tabLacak') { setTimeout(()=>{if(mapPelapor) mapPelapor.invalidateSize();},200); }
-    if (this.getAttribute('href') === '#tabLapor') setTimeout(initMapPilihLokasi,200);
+    if (this.getAttribute('href') === '#tabLacak') { setTimeout(() => { if (mapPelapor) mapPelapor.invalidateSize(); }, 200); }
+    if (this.getAttribute('href') === '#tabAnalisisPelapor') renderAnalisisPelapor();
+    if (this.getAttribute('href') === '#tabLapor') setTimeout(initMapPilihLokasi, 200);
   });
 });
 document.querySelectorAll('#penerimaTabs .nav-link').forEach(tab => {
   tab.addEventListener('shown.bs.tab', function(e) {
     const href = this.getAttribute('href');
-    if (href === '#tabPetaPenerima') { setTimeout(()=>{if(mapPenerima){mapPenerima.invalidateSize();}},200); }
+    if (href === '#tabPetaPenerima') { setTimeout(() => { if (mapPenerima) { mapPenerima.invalidateSize();
+          updateMapPenerima(); } }, 200); }
+    if (href === '#tabAnalisisPenerima') renderLaporanBulanan();
+    if (href === '#tabDaftar') { renderSemuaLaporan();
+      renderCharts(); }
+    if (href === '#tabKelola') renderArmadaPetugas();
     if (href === '#tabRekap') generateRekap();
   });
 });
@@ -1296,11 +1270,8 @@ document.querySelectorAll('#penerimaTabs .nav-link').forEach(tab => {
 // ============================================================
 updateNav();
 showSection('sectionIndex');
-console.log('♻️ Smart Waste Surakarta siap!');
-console.log('Mode:', useLocalStorage ? 'LocalStorage' : 'Firebase');
-if (useLocalStorage) {
-  console.warn('⚠️ Firebase tidak terhubung, menggunakan localStorage. Data tidak akan sinkron antar perangkat.');
-}
+console.log('♻️ Smart Waste Surakarta (LocalStorage) siap!');
+console.log('ℹ️ Data tersimpan di perangkat ini. Untuk sinkronisasi antar perangkat, gunakan Firebase (lihat komentar di kode).');
 </script>
 </body>
 </html>
